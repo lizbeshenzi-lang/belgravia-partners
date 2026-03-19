@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 97%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 220 20% 15%;
+    --primary-foreground: 40 20% 97%;
+
+    --secondary: 35 30% 88%;
+    --secondary-foreground: 220 20% 10%;
+
+    --muted: 40 15% 94%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 38 65% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 15% 90%;
+    --input: 40 15% 90%;
+    --ring: 38 65% 50%;
+
+    --radius: 0.5rem;
+
+    --earth: 220 20% 15%;
+    --earth-foreground: 40 20% 97%;
+    --earth-light: 40 20% 95%;
+    --gold: 38 65% 50%;
+    --gold-foreground: 0 0% 100%;
+    --sage: 40 20% 94%;
+    --sage-dark: 220 15% 35%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 10% 30%;
+    --sidebar-primary: 220 20% 15%;
+    --sidebar-primary-foreground: 40 20% 97%;
+    --sidebar-accent: 40 20% 94%;
+    --sidebar-accent-foreground: 220 20% 10%;
+    --sidebar-border: 40 15% 90%;
+    --sidebar-ring: 38 65% 50%;
+  }
+
+  .dark {
+    --background: 220 20% 7%;
+    --foreground: 40 15% 92%;
+
+    --card: 220 18% 11%;
+    --card-foreground: 40 15% 92%;
+
+    --popover: 220 18% 11%;
+    --popover-foreground: 40 15% 92%;
+
+    --primary: 40 20% 92%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 40 15% 92%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 40 10% 55%;
+
+    --accent: 38 65% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 12% 18%;
+    --input: 220 12% 18%;
+    --ring: 38 65% 50%;
+
+    --earth: 220 15% 20%;
+    --earth-foreground: 40 15% 92%;
+    --earth-light: 220 15% 15%;
+    --gold: 38 65% 50%;
+    --gold-foreground: 0 0% 100%;
+    --sage: 220 12% 15%;
+    --sage-dark: 40 15% 65%;
+
+    --sidebar-background: 220 20% 7%;
+    --sidebar-foreground: 40 15% 92%;
+    --sidebar-primary: 40 20% 92%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 40 15% 92%;
+    --sidebar-border: 220 12% 18%;
+    --sidebar-ring: 38 65% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+
+  .bg-hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      hsla(220, 20%, 7%, 0.55) 0%,
+      hsla(220, 20%, 7%, 0.2) 40%,
+      hsla(220, 20%, 7%, 0.65) 100%
+    );
+  }
+
+  .bg-earth-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(220, 18%, 22%) 100%
+    );
+  }
+
+  .bg-warm-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--earth-light)) 0%,
+      hsl(var(--background)) 100%
+    );
+  }
+}
